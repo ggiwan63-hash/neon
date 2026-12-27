@@ -13,6 +13,11 @@ jobs:
         with:
           gradle-version: "8.13"
       - run: unzip -o NeonBoosterX.zip
+      - name: Perbaiki import
+        run: |
+          D=NeonBoosterX/core/data/src/main/kotlin/com/neonboosterx/core/data
+          sed -i 's/kotlinx.coroutines.SharingStarted/kotlinx.coroutines.flow.SharingStarted/' $D/Storage.kt
+          sed -i 's/android.content.ApplicationInfo/android.content.pm.ApplicationInfo/' $D/System.kt
       - run: cd NeonBoosterX && gradle :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
